@@ -1,0 +1,168 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+}
+
+/* IMAGE DE FOND */
+.hero {
+    background: url("lubumbashi.jpg") no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+    width: 100%;
+    color: white;
+    position: relative;
+}
+
+/* FILTRE */
+.overlay {
+    background: rgba(0,0,0,0.6);
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+
+/* MENU */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.navbar img {
+    width: 70px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.navbar ul li {
+    cursor: pointer;
+}
+
+/* CONTENU */
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 30%;
+}
+
+.content h1 {
+    font-size: 45px;
+}
+
+.content p {
+    width: 60%;
+    margin: auto;
+    font-size: 18px;
+}
+
+/* BOUTON */
+.btn {
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}
+
+@media(max-width:768px){
+
+.content h1{
+font-size:30px;
+}
+
+.content p{
+width:90%;
+}
+
+.navbar{
+flex-direction:column;
+align-items:center;
+}
+
+}
+
+.content{
+
+animation: apparition 2s;
+
+}
+
+@keyframes apparition{
+
+from{
+
+opacity:0;
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+button{
+
+    transition: 0.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+img{
+
+    max-width: 100%;
+    height: auto;
+}
+
+@media(max-width:768px){
+
+    .content h1{
+
+        font-size: 28px;
+    }
+
+    .content p{
+
+        width:90%;
+
+        font-size: 16px;
+    }
+
+    .navbar{
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .hero{
+
+        height: auto;
+
+        padding-bottom: 50px;
+    }
+}

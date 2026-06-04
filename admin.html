@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="incon" href="drapeau_rdc.png">
+<i class="fa-solid fa-user"></i>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#compteur{
+    text-align:center;
+    color:green;
+}
+
+button{
+    padding:10px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+input{
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.dark{
+
+    background:black ;
+    color: white;
+}
+
+header{
+
+background:#003366;
+color:white;
+padding:20px;
+text-align:center;
+border-radius:10px;
+
+}
+
+.stats{
+
+display:flex;
+gap:20px;
+margin-top:20px;
+flex-wrap:wrap;
+
+}
+
+.box{
+
+background:white;
+padding:20px;
+flex:1;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+
+}
+
+footer{
+
+margin-top:30px;
+text-align:center;
+padding:20px;
+
+}
+
+footer button{
+
+padding:12px;
+background:#003366;
+color:white;
+border:none;
+cursor:pointer;
+
+}
+
+.card{
+
+animation:apparition 1s;
+
+}
+
+@keyframes apparition{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+
+<h1>Dashboard Administrateur</h1>
+
+<p id="date"></p>
+
+</header>
+
+<div class="stats">
+
+<div class="box">
+<h2 id="compteur"></h2>
+<p>Total des plaintes</p>
+</div>
+
+<div class="box">
+<h2>Plateforme RDC</h2>
+<p>Système communautaire</p>
+</div>
+
+</div>
+
+<input type="text"
+id="recherche"
+placeholder="Rechercher..."
+onkeyup="rechercher()">
+
+<div id="liste"></div>
+
+<footer>
+
+<p>
+Plateforme d’Entraide Communautaire © 2026
+</p>
+
+<button onclick="window.location.href='index.html'">
+
+Retour à l'accueil
+
+</button>
+
+</footer>
+
+<script>
+
+let liste =
+document.getElementById("liste");
+
+let plaintes =
+JSON.parse(localStorage.getItem("plaintes"))
+|| [];
+
+document.getElementById("compteur")
+.innerHTML =
+"Nombre total de plaintes : "
++ plaintes.length;
+
+plaintes.forEach(function(item,index){
+
+liste.innerHTML += `
+
+<div class="card">
+
+<h3>${item.nom}</h3>
+
+<p>
+<strong>Téléphone :</strong>
+${item.telephone}
+</p>
+
+<p>
+<strong>Quartier :</strong>
+${item.quartier}
+</p>
+
+<p>
+<strong>Problème :</strong>
+${item.probleme}
+</p>
+
+<p>
+<strong>Description :</strong>
+${item.description}
+</p>
+
+<p>
+<strong>Statut :</strong>
+
+<select onchange="changerStatut(${index}, this.value)">
+
+<option ${item.statut=="En attente" ? "selected" : ""}>
+En attente
+</option>
+
+<option ${item.statut=="En cours" ? "selected" : ""}>
+En cours
+</option>
+
+<option ${item.statut=="Résolu" ? "selected" : ""}>
+Résolu
+</option>
+
+</select>
+
+</p>
+
+<button onclick="supprimer(${index})">
+
+Supprimer
+
+</button>
+
+<button onclick="modesombre()">
+
+    mode sombre
+
+    </button>
+    
+<button onclick="window.print()">
+    
+    exporter en pdf
+
+    </button>
+
+</div>
+
+`;
+
+});
+
+function supprimer(index){
+
+plaintes.splice(index,1);
+
+localStorage.setItem(
+"plaintes",
+JSON.stringify(plaintes)
+);
+
+location.reload();
+
+}
+
+function changerStatut(index,valeur){
+
+plaintes[index].statut = valeur;
+
+localStorage.setItem(
+"plaintes",
+JSON.stringify(plaintes)
+);
+
+}
+
+function rechercher(){
+
+let valeur =
+document.getElementById("recherche")
+.value.toLowerCase();
+
+let cartes =
+document.querySelectorAll(".card");
+
+cartes.forEach(function(card){
+
+if(card.innerText.toLowerCase()
+.includes(valeur)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+function modesombre(){
+
+document.body.classList.toggle("dark")
+
+}
+
+let maintenant = new date();
+
+document.getelementbyid("date")
+.innerHTML = 
+maintenant.tolocalestring()
+
+
+</script>
+
+</body>
+</html>
